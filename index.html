@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>점심 뭐 먹지? — 삼일프라자 주변</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gmarket+Sans:wght@300;500;700&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --surface: #1a1a1a;
+    --surface2: #242424;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.15);
+    --text: #f0f0f0;
+    --text2: #888;
+    --text3: #555;
+    --accent: #ff6b35;
+    --accent2: #ffd166;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif;
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+  header {
+    padding: 40px 24px 24px;
+    text-align: center;
+  }
+  header .logo {
+    font-family: 'Gmarket Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  header h1 {
+    font-family: 'Gmarket Sans', sans-serif;
+    font-size: clamp(28px, 6vw, 44px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.15;
+  }
+  header h1 span { color: var(--accent); }
+  header p {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--text2);
+  }
+
+  .container { max-width: 700px; margin: 0 auto; padding: 0 16px; }
+
+  .card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 14px;
+  }
+  .card-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .api-row {
+    display: flex;
+    gap: 8px;
+  }
+  input[type="text"], input[type="password"] {
+    flex: 1;
+    background: var(--surface2);
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-size: 14px;
+    font-family: 'Noto Sans KR', sans-serif;
+    padding: 0 14px;
+    height: 42px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  input[type="text"]:focus, input[type="password"]:focus {
+    border-color: var(--accent);
+  }
+  input::placeholder { color: var(--text3); }
+
+  .btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 0 20px;
+    height: 42px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity .15s, transform .1s;
+  }
+  .btn:hover { opacity: .85; }
+  .btn:active { transform: scale(.97); }
+  .btn:disabled { opacity: .3; cursor: not-allowed; }
+  .btn.ghost {
+    background: transparent;
+    border: 0.5px solid var(--border2);
+    color: var(--text2);
+    font-size: 12px;
+    height: 30px;
+    padding: 0 12px;
+  }
+  .btn.ghost:hover { border-color: var(--border2); color: var(--text); background: var(--surface2); }
+
+  .hint {
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 10px;
+    line-height: 1.7;
+  }
+  .hint a { color: var(--accent); text-decoration: none; }
+  .hint a:hover { text-decoration: underline; }
+
+  .cat-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .cat-btn {
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 0.5px solid var(--border2);
+    background: transparent;
+    color: var(--text2);
+    cursor: pointer;
+    font-family: 'Noto Sans KR', sans-serif;
+    transition: all .15s;
+  }
+  .cat-btn.on {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .ctrl-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .chips {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 6px;
+  }
+  .chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--surface2);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: border-color .15s, opacity .15s;
+    user-select: none;
+  }
+  .chip:hover { border-color: var(--border2); }
+  .chip.off { opacity: .3; }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .chip-text { overflow: hidden; }
+  .chip-name {
+    font-size: 13px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .chip-sub {
+    font-size: 11px;
+    color: var(--text3);
+    white-space: nowrap;
+  }
+
+  .spinner-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 10px 0;
+  }
+  .wheel-container {
+    position: relative;
+    display: inline-block;
+  }
+  canvas#wheel { border-radius: 50%; display: block; }
+  .wheel-center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    z-index: 10;
+    transition: transform .1s;
+  }
+  .wheel-center:hover { transform: translate(-50%,-50%) scale(1.1); }
+  .wheel-needle {
+    position: absolute;
+    top: -12px; left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 26px solid var(--accent);
+    z-index: 11;
+    filter: drop-shadow(0 2px 4px rgba(255,107,53,.5));
+  }
+  .spin-trigger {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 36px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Gmarket Sans', sans-serif;
+    cursor: pointer;
+    transition: opacity .15s, transform .1s;
+    letter-spacing: .02em;
+  }
+  .spin-trigger:hover { opacity: .85; }
+  .spin-trigger:active { transform: scale(.97); }
+  .spin-trigger:disabled { opacity: .3; cursor: not-allowed; }
+
+  #result-area {
+    min-height: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .result-name {
+    font-family: 'Gmarket Sans', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent2);
+    padding: 8px 28px;
+    border: 1.5px solid var(--accent2);
+    border-radius: 50px;
+    letter-spacing: .02em;
+  }
+  .result-sub {
+    font-size: 12px;
+    color: var(--text3);
+  }
+  .result-link {
+    font-size: 12px;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .result-link:hover { text-decoration: underline; }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .step {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-text {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+  .step-text a { color: var(--accent); text-decoration: none; }
+  .step-text a:hover { text-decoration: underline; }
+  .step-text code {
+    background: var(--surface2);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--accent2);
+    font-family: monospace;
+  }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 480px) {
+    header { padding: 28px 16px 16px; }
+    .api-row { flex-direction: column; }
+    .chips { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Lunch Roulette</div>
+  <h1>오늘 점심<br><span>뭐 먹지?</span></h1>
+  <p>삼일프라자 오피스텔 반경 1km 식당 랜덤 추첨</p>
+</header>
+
+<div class="container">
+
+  <!-- API 키 안내 -->
+  <div class="card" id="guide-card">
+    <div class="card-label">시작하기 전에 — 카카오 API 키 발급</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text"><a href="https://developers.kakao.com" target="_blank">developers.kakao.com</a> 접속 후 카카오 계정으로 로그인</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">상단 메뉴 → <strong>내 애플리케이션</strong> → <strong>애플리케이션 추가하기</strong></div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">앱 이름 자유롭게 입력 후 저장 → <strong>앱 키</strong> 탭에서 <strong>REST API 키</strong> 복사</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-text"><strong>플랫폼</strong> 메뉴 → <strong>Web 플랫폼 등록</strong> → 사이트 도메인에 이 파일을 올릴 도메인 입력<br>(로컬 테스트 시 <code>http://localhost</code> 또는 <code>http://127.0.0.1</code> 추가)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- API 키 입력 -->
+  <div class="card">
+    <div class="card-label">카카오 REST API 키</div>
+    <div class="api-row">
+      <input type="password" id="apiKey" placeholder="REST API 키를 붙여넣으세요">
+      <button class="btn" onclick="searchKakao()">식당 검색</button>
+    </div>
+    <div class="hint">
+      키는 이 브라우저 탭에서만 사용되며 어디에도 저장·전송되지 않아요.
+    </div>
+  </div>
+
+  <!-- 카테고리 필터 -->
+  <div class="card hidden" id="filter-card">
+    <div class="card-label">카테고리</div>
+    <div class="cat-row" id="cat-btns"></div>
+  </div>
+
+  <!-- 식당 목록 -->
+  <div class="card hidden" id="list-card">
+    <div class="ctrl-row">
+      <span class="card-label" style="margin:0" id="list-label">식당 목록</span>
+      <div style="display:flex;gap:6px">
+        <button class="btn ghost" onclick="setAll(true)">모두 포함</button>
+        <button class="btn ghost" onclick="setAll(false)">모두 제외</button>
+      </div>
+    </div>
+    <div class="chips" id="rest-chips"></div>
+  </div>
+
+  <!-- 돌림판 -->
+  <div class="card hidden" id="spin-card">
+    <div class="spinner-wrap">
+      <div class="wheel-container">
+        <canvas id="wheel" width="300" height="300"></canvas>
+        <div class="wheel-needle"></div>
+        <div class="wheel-center" onclick="spin()">▶</div>
+      </div>
+      <button class="spin-trigger" id="spinBtn" onclick="spin()">오늘의 점심 고르기 🎲</button>
+      <div id="result-area"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const BASE_LAT = 37.4900;
+const BASE_LNG = 127.0406;
+const RADIUS = 1000;
+const COLORS = [
+  '#FF6B35','#FFD166','#06D6A0','#118AB2','#9B5DE5',
+  '#F15BB5','#00BBF9','#FB5607','#3A86FF','#8AC926',
+  '#FF595E','#FFCA3A','#6A4C93','#1982C4','#FF595E'
+];
+const CAT_LABELS = { FD6: '음식점', CE7: '카페' };
+
+let restaurants = [];
+let wheelAngle = 0;
+let spinning = false;
+let activeCats = new Set(['FD6', 'CE7']);
+
+async function searchKakao() {
+  const key = document.getElementById('apiKey').value.trim();
+  if (!key) { alert('API 키를 입력해주세요.'); return; }
+
+  const btn = event.currentTarget;
+  btn.disabled = true;
+  btn.textContent = '검색 중...';
+
+  try {
+    const cats = ['FD6', 'CE7'];
+    let all = [];
+
+    for (const cat of cats) {
+      let page = 1, hasMore = true;
+      while (hasMore && page <= 3) {
+        const url = `https://dapi.kakao.com/v2/local/search/category.json?category_group_code=${cat}&x=${BASE_LNG}&y=${BASE_LAT}&radius=${RADIUS}&size=15&page=${page}`;
+        const res = await fetch(url, { headers: { 'Authorization': 'KakaoAK ' + key } });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error((err.message || res.status) + '\n\n플랫폼 Web 도메인 등록을 확인해주세요.');
+        }
+        const data = await res.json();
+        all = all.concat(data.documents.map(d => ({
+          name: d.place_name,
+          cat: cat,
+          catDetail: d.category_name.split('>').pop().trim(),
+          dist: parseInt(d.distance),
+          address: d.road_address_name || d.address_name,
+          url: d.place_url,
+          included: true
+        })));
+        hasMore = !data.meta.is_end;
+        page++;
+      }
+    }
+
+    if (!all.length) {
+      alert('주변 식당을 찾지 못했어요. API 키와 플랫폼 도메인 설정을 확인해주세요.');
+      btn.disabled = false; btn.textContent = '식당 검색'; return;
+    }
+
+    restaurants = all
+      .filter((r, i, arr) => arr.findIndex(x => x.name === r.name) === i)
+      .sort((a, b) => a.dist - b.dist);
+
+    renderCatBtns();
+    renderList();
+    renderWheel();
+
+    document.getElementById('filter-card').classList.remove('hidden');
+    document.getElementById('list-card').classList.remove('hidden');
+    document.getElementById('spin-card').classList.remove('hidden');
+    document.getElementById('guide-card').classList.add('hidden');
+
+    document.getElementById('list-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (e) {
+    alert('오류: ' + e.message);
+  }
+
+  btn.disabled = false;
+  btn.textContent = '다시 검색';
+}
+
+function renderCatBtns() {
+  const cats = [...new Set(restaurants.map(r => r.cat))];
+  document.getElementById('cat-btns').innerHTML = cats.map(c => {
+    const cnt = restaurants.filter(r => r.cat === c).length;
+    const on = activeCats.has(c);
+    return `<button class="cat-btn ${on ? 'on' : ''}" onclick="toggleCat('${c}')">${CAT_LABELS[c] || c} <span style="opacity:.6">${cnt}</span></button>`;
+  }).join('');
+}
+
+function toggleCat(cat) {
+  if (activeCats.has(cat)) activeCats.delete(cat); else activeCats.add(cat);
+  restaurants.forEach(r => { if (r.cat === cat) r.included = activeCats.has(cat); });
+  renderCatBtns();
+  renderList();
+  renderWheel();
+}
+
+function renderList() {
+  const visible = restaurants.filter(r => activeCats.has(r.cat));
+  const on = visible.filter(r => r.included).length;
+  document.getElementById('list-label').textContent = `식당 목록 (${on} / ${visible.length}개 포함)`;
+  document.getElementById('rest-chips').innerHTML = visible.map(r => {
+    const gi = restaurants.indexOf(r);
+    return `<div class="chip ${r.included ? '' : 'off'}" onclick="toggleR(${gi})" title="${r.address} · ${r.dist}m">
+      <span class="dot" style="background:${COLORS[gi % COLORS.length]}"></span>
+      <div class="chip-text">
+        <div class="chip-name">${r.name}</div>
+        <div class="chip-sub">${r.dist}m · ${r.catDetail}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleR(i) {
+  restaurants[i].included = !restaurants[i].included;
+  renderList();
+  renderWheel();
+}
+
+function setAll(v) {
+  restaurants.forEach(r => { if (activeCats.has(r.cat)) r.included = v; });
+  renderList();
+  renderWheel();
+}
+
+function renderWheel() {
+  const canvas = document.getElementById('wheel');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height, cx = W / 2, cy = H / 2, r = cx - 4;
+  const active = restaurants.filter(x => x.included);
+  ctx.clearRect(0, 0, W, H);
+
+  if (!active.length) {
+    ctx.fillStyle = '#1a1a1a';
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#555';
+    ctx.font = '14px "Noto Sans KR", sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('식당을 선택하세요', cx, cy);
+    return;
+  }
+
+  const slice = (Math.PI * 2) / active.length;
+  active.forEach((rest, i) => {
+    const s = wheelAngle + i * slice - Math.PI / 2;
+    const e = s + slice;
+    const color = COLORS[restaurants.indexOf(rest) % COLORS.length];
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, s, e); ctx.closePath();
+    ctx.fillStyle = color; ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 1.5; ctx.stroke();
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(s + slice / 2);
+    const label = rest.name.length > 8 ? rest.name.slice(0, 7) + '…' : rest.name;
+    ctx.fillStyle = 'rgba(0,0,0,.5)';
+    ctx.font = '500 12px "Noto Sans KR", sans-serif';
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    ctx.fillText(label, r - 10 + 1, 1);
+    ctx.fillStyle = '#fff';
+    ctx.fillText(label, r - 10, 0);
+    ctx.restore();
+  });
+
+  ctx.beginPath(); ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+  ctx.fillStyle = '#1a1a1a'; ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,.15)'; ctx.lineWidth = 1; ctx.stroke();
+}
+
+function getWinner() {
+  const active = restaurants.filter(r => r.included);
+  if (!active.length) return null;
+  const slice = (Math.PI * 2) / active.length;
+  let a = ((wheelAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+  let idx = Math.floor(((Math.PI * 2 - a + Math.PI / 2) % (Math.PI * 2)) / slice) % active.length;
+  if (idx < 0) idx += active.length;
+  return active[idx];
+}
+
+function spin() {
+  if (spinning) return;
+  const active = restaurants.filter(r => r.included);
+  if (active.length < 2) { alert('2개 이상 식당을 선택해주세요.'); return; }
+
+  document.getElementById('result-area').innerHTML = '';
+  spinning = true;
+  document.getElementById('spinBtn').disabled = true;
+
+  const totalRot = Math.PI * 2 * (7 + Math.random() * 7) + Math.random() * Math.PI * 2;
+  const dur = 4200;
+  const startTime = performance.now();
+  const startAngle = wheelAngle;
+
+  function easeOut(t) { return 1 - Math.pow(1 - t, 4); }
+
+  function frame(now) {
+    const t = Math.min((now - startTime) / dur, 1);
+    wheelAngle = startAngle + totalRot * easeOut(t);
+    renderWheel();
+    if (t < 1) { requestAnimationFrame(frame); return; }
+
+    spinning = false;
+    document.getElementById('spinBtn').disabled = false;
+
+    const winner = getWinner();
+    if (winner) {
+      document.getElementById('result-area').innerHTML = `
+        <div class="result-name">${winner.name}</div>
+        <div class="result-sub">${winner.address} · ${winner.dist}m</div>
+        ${winner.url ? `<a class="result-link" href="${winner.url}" target="_blank">카카오맵에서 보기 →</a>` : ''}
+      `;
+    }
+  }
+  requestAnimationFrame(frame);
+}
+
+renderWheel();
+</script>
+</body>
+</html>
